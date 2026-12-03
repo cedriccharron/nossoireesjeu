@@ -11,7 +11,7 @@ import {
   eloForGame, headToHead, nemesis, favouriteVictim, ELO_START, myStats,
 } from "./stats.js";
 
-const VERSION = "1.3.1";
+const VERSION = "1.3.2";
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
@@ -184,6 +184,11 @@ function afterRender(a, b, c) {
 const notFound = () => `<div class="empty"><p>Page introuvable.</p><a class="btn" href="#/">Retour à l'accueil</a></div>`;
 
 // ---------- Composants communs -----------------------------------------
+// Logo « Powered by BGG » (obligatoire pour une app publique utilisant les données BGG), lien vers BoardGameGeek.
+function bggLogo(href = "https://boardgamegeek.com") {
+  return `<p class="center"><a class="bgg-logo" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Powered by BoardGameGeek"><img src="icons/powered-by-bgg.png" alt="Powered by BGG" width="102" height="30"></a></p>`;
+}
+
 function header(title, { back, actions = "", sub = "", above = "" } = {}) {
   return `<header class="top">
     ${back ? `<a class="icon-btn" href="${back}" aria-label="Retour">${icon("back", 22)}</a>` : ""}
@@ -1022,7 +1027,7 @@ function viewGame(id) {
     ${st.count ? `<div class="sec-h"><h2>Parties sur 12 mois</h2></div><section class="panel">${barChart(st.byMonth.map((m) => ({ label: monthShort(m.ym), value: m.count, tip: `${monthLabel(m.ym)} : ${plural(m.count, "partie", "parties")}` })), { height: 120 })}</section>
       <div class="sec-h"><h2>Dernières parties</h2></div><div class="list">${st.plays.slice(0, 5).map(playCard).join("")}</div>` : ""}
     ${isAdmin() ? `<p class="center"><a class="btn primary" href="#/plays/new?game=${g.id}">${icon("plus", 18)} Nouvelle partie de ce jeu</a></p>` : ""}
-    ${g.bgg_id ? `<p class="center small muted">Source : <a href="https://boardgamegeek.com/boardgame/${g.bgg_id}" target="_blank" rel="noopener">BoardGameGeek</a></p>` : ""}`;
+    ${g.bgg_id ? bggLogo(`https://boardgamegeek.com/boardgame/${g.bgg_id}`) : ""}`;
 }
 
 function gameFacts(g) {
@@ -1053,7 +1058,8 @@ function viewGameAdd(query) {
     <div id="bgg-results" class="list"></div>
     <p class="center small"><button class="linkish" data-action="game-manual">Jeu absent de BGG ? Saisie manuelle</button></p>
     ${S.store.mode !== "cloud" ? `<p class="center small"><a href="#/games/copy">Copier depuis un autre groupe</a></p>` : ""}
-    ${S.store.mode === "demo" ? `<p class="center small muted">Mode démo : recherche dans un petit catalogue fictif (essaie « Pandémie », « Wingspan »).</p>` : ""}`;
+    ${S.store.mode === "demo" ? `<p class="center small muted">Mode démo : recherche dans un petit catalogue fictif (essaie « Pandémie », « Wingspan »).</p>` : ""}
+    ${bggLogo()}`;
 }
 
 const searchBgg = debounce(async (q) => {
@@ -1184,7 +1190,8 @@ function viewImport() {
       <p class="small muted">Le fichier ne contient ni pochettes ni mécaniques : seuls l'année, le nombre de joueurs, la durée et la difficulté sont repris.</p></section>
     <div class="sec-h"><h2>Importer des pochettes</h2></div><section class="panel">
       <p class="small">Fichier de pochettes préparé à part (<code>pochettes-c-party.json</code>). Seuls les jeux <strong>sans pochette</strong> sont complétés, reconnus par leur numéro BGG.</p>
-      <label class="btn block">${icon("download", 18)} Choisir le fichier de pochettes<input type="file" accept=".json,application/json" data-covers-file hidden></label></section>`;
+      <label class="btn block">${icon("download", 18)} Choisir le fichier de pochettes<input type="file" accept=".json,application/json" data-covers-file hidden></label></section>
+    ${bggLogo()}`;
   } else if (im.step === "pick") {
     const { fresh, complete, gone } = syncPlan(im.items, im.fileThings);
     const nothing = !fresh.length && !complete.length && !gone.length;
@@ -1479,7 +1486,8 @@ function viewMore() {
       <p class="small muted">La sauvegarde complète peut être réimportée dans un groupe vide.</p></section>
     <section class="panel small"><h2>À propos</h2>
       <p>C-Party · version ${VERSION}</p>
-      <p class="muted">Données de jeux : <a href="https://boardgamegeek.com" target="_blank" rel="noopener">BoardGameGeek</a>, usage non commercial.</p></section>
+      <p class="muted">Données de jeux : <a href="https://boardgamegeek.com" target="_blank" rel="noopener">BoardGameGeek</a>, usage non commercial.</p>
+      ${bggLogo()}</section>
     ${S.store.mode === "cloud" ? `<p class="center"><button class="btn ghost" data-action="logout">${icon("logout", 18)} Se déconnecter</button></p>` : ""}`;
 }
 

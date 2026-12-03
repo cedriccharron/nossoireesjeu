@@ -563,3 +563,8 @@ input, select, textarea { border: .5px solid var(--line); }
 .pf-duel-s { width: 42px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .pf .list > .card.game .g-body { gap: 0; }
 .pf .g-body strong { white-space: normal; }
+
+/* Logo « Powered by BGG » : pastille blanche pour rester lisible en mode sombre */
+.bgg-logo { display: inline-flex; padding: 6px 10px; border-radius: 10px; background: #fff; line-height: 0; }
+.bgg-logo img { display: block; width: 102px; height: 30px; }
+@media (prefers-color-scheme: light) { .bgg-logo { background: transparent; padding: 0; } }

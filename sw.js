@@ -1,11 +1,11 @@
 // Service worker : garde l'application disponible hors connexion.
 // Change VERSION à chaque mise en ligne pour forcer la mise à jour.
-const VERSION = "nsj-1.3.1";
+const VERSION = "nsj-1.3.2";
 const SHELL = [
   "./", "./index.html", "./css/app.css", "./manifest.webmanifest",
   "./js/app.js", "./js/config.js", "./js/util.js", "./js/icons.js", "./js/stats.js",
   "./js/store-demo.js", "./js/store-supabase.js", "./js/export.js", "./js/card.js", "./js/bgg-csv.js",
-  "./icons/icon-192.png", "./icons/apple-touch-icon.png",
+  "./icons/icon-192.png", "./icons/powered-by-bgg.png", "./icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (e) => {
